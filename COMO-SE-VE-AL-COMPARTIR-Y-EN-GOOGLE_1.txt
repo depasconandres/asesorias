@@ -1,0 +1,118 @@
+PÁGINA: ASESORÍAS (depasconandres.com/asesorias/)
+CÓMO SE VE AL COMPARTIR Y EN GOOGLE – instrucciones para WordPress
+Actualizado: 6/12/2026
+
+=====================================================================
+1. FAVICON
+=====================================================================
+Ya está hecho para toda la web desde Inicio (Apariencia → Personalizar →
+Identidad del sitio → Icono del sitio). No hay que repetirlo.
+
+=====================================================================
+2. PLANTILLA
+=====================================================================
+Página en blanco (sin menú, header ni footer del tema). El index.html ya
+trae su propio menú y footer.
+URL de la página: /asesorias/ (no cambiarla).
+
+=====================================================================
+3. GOOGLE (Yoast / Rank Math → editar la página Asesorías)
+=====================================================================
+Título SEO:
+Asesoría inmobiliaria en Lima | Andrés Velarde
+
+Meta descripción:
+Alguien de tu lado antes de comprar tu depa. Asesoría 1 a 1 por Google Meet, con números claros y sin venderte ningún proyecto. Pagas al final.
+
+URL canónica: https://depasconandres.com/asesorias/
+
+=====================================================================
+4. AL COMPARTIR – WhatsApp / Facebook / LinkedIn (pestaña "Social")
+=====================================================================
+Imagen:       og-asesorias-1200x630.jpg  (1200 x 630, LISTA: viene en
+              este repo. Subirla a la raíz de la web)
+Texto alt:    Andrés Velarde, asesor, inversionista y creador de Depas con Andres
+Título:       Asesoría inmobiliaria con Andrés Velarde | Depas con Andres
+Descripción:  Asesoría 1 a 1 por Meet. Solo te recomiendo lo que yo compraría. Pagas al final.
+Twitter/X:    tarjeta "summary_large_image" (misma imagen y textos)
+
+=====================================================================
+5. QUE NO QUEDE DOBLE ⚠️
+=====================================================================
+El index.html YA TRAE todo esto en el <head>.
+- Si se pone en el plugin: borrar del HTML las líneas <title>,
+  <meta name="description">, <meta property="og:..."> y
+  <meta name="twitter:...">.
+- Si NO hay plugin SEO: dejar el <head> tal cual.
+- El bloque <script type="application/ld+json"> (JSON-LD) SE QUEDA:
+  dice quién es Andrés, el registro MVCS 06195-PN-MVCS, la asesoría
+  (30 min S/120 y 60 min S/190) y las 6 preguntas frecuentes.
+  En el plugin, desactivar su "schema" para esta página.
+
+=====================================================================
+6. ARCHIVOS Y ENLACES (todo listo en el código)
+=====================================================================
+- Calendly: LISTO. 2 eventos conectados: 30 min
+  (calendly.com/depasconandres/asesoria-30-minutos) y 60 min
+  (calendly.com/depasconandres/asesoria-60-minutos).
+- Video de YouTube: LISTO (QHet3KNzJRU, 1:56).
+- PDF "Temas y preguntas": subir temas-y-preguntas-asesoria.pdf (viene
+  en este repo) para que abra EXACTAMENTE en:
+  https://depasconandres.com/asesorias/temas-y-preguntas-asesoria.pdf
+  Si queda en otra ruta, el botón de descarga da error.
+- Imagen para compartir: subir og-asesorias-1200x630.jpg a la RAÍZ:
+  https://depasconandres.com/og-asesorias-1200x630.jpg
+- Si el tema de WordPress mete algo más ancho y aparece scroll lateral:
+  pegar en Apariencia → Personalizar → CSS adicional:
+  html{overflow-x:hidden}
+  @supports (overflow-x:clip){html{overflow-x:clip}}
+
+=====================================================================
+7. PROBAR
+=====================================================================
+1. Vista al compartir: developers.facebook.com/tools/debug
+   → pegar https://depasconandres.com/asesorias/ → "Volver a extraer"
+2. Google: search.google.com/test/rich-results (debe mostrar
+   las preguntas frecuentes y el servicio)
+3. Search Console → Inspección de URL → Solicitar indexación
+4. Ver código fuente: un solo <title>, una sola description,
+   un solo og:image.
+5. Revisar en celular, tablet y compu (1366 y 1920): sin scroll
+   lateral, "© 2027" abajo, el botón "Agenda tu asesoría" se esconde
+   al llegar al footer, y el calendario carga.
+
+=====================================================================
+8. MEDIR QUIÉN AGENDA (Google Analytics y Pixel de Meta)
+=====================================================================
+El index.html ya trae el código que avisa cuando alguien:
+- agenda en Calendly  → evento "agendo_asesoria" (GA4) y "Schedule" (Meta)
+- toca un WhatsApp    → evento "click_whatsapp" (GA4) y "Contact" (Meta)
+- elige 30 o 60 min   → evento "elige_plan" (GA4)
+- Google Analytics 4 (G-2TNYBPWNP9): YA está instalado en la web y
+  recibiendo datos. No tocar ni instalar otra vez.
+- Pixel de Meta (1321471425147293, "Depas con Andres"): opcional, no
+  hay anuncios por ahora. Calendly ya lo tiene conectado. Si algún día
+  se instala en la web, una sola vez para toda la web.
+Calendly recibe de dónde vino la persona (utm_source, utm_medium,
+utm_campaign). Si no trae nada, se marca como
+utm_source=depasconandres · utm_campaign=asesorias.
+Links sugeridos para la bio:
+  https://depasconandres.com/asesorias/?utm_source=instagram&utm_medium=bio
+  https://depasconandres.com/asesorias/?utm_source=tiktok&utm_medium=bio
+  https://depasconandres.com/asesorias/?utm_source=youtube&utm_medium=descripcion
+
+=====================================================================
+9. QUE GOOGLE Y LAS IAs (ChatGPT, Claude, Perplexity, Gemini) ME RECOMIENDEN
+=====================================================================
+- El JSON-LD del index.html dice quién es Andrés, su registro oficial,
+  sus cifras, sus redes y el servicio con precios. NO borrarlo.
+- Subir llms.txt (viene en este repo) a la RAÍZ de la web:
+  https://depasconandres.com/llms.txt  (resumen para las IAs, una vez
+  para toda la web).
+- robots.txt (Yoast → Herramientas → Editor de archivos, o Rank Math →
+  Ajustes generales → Editar robots.txt): que NO bloquee a
+  GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
+  PerplexityBot, Google-Extended ni Bingbot. Lo normal es que no estén
+  bloqueados; solo revisar que no haya "Disallow: /" para ellos.
+- Bing Places y Perfil de Google Maps con el mismo nombre, teléfono,
+  foto y web (ChatGPT busca en Bing).
