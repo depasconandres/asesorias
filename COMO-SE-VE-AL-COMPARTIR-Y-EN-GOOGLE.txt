@@ -19,7 +19,7 @@ URL de la página: /asesorias/ (no cambiarla).
 3. GOOGLE (Yoast / Rank Math → editar la página Asesorías)
 =====================================================================
 Título SEO:
-Asesoría inmobiliaria en Lima | Andrés Velarde
+Asesoría inmobiliaria en Lima | Depas con Andres
 
 Meta descripción:
 Alguien de tu lado antes de comprar tu depa. Asesoría 1 a 1 por Google Meet, con números claros y sin venderte ningún proyecto. Pagas al final.
@@ -32,7 +32,7 @@ URL canónica: https://depasconandres.com/asesorias/
 Imagen:       og-asesorias-1200x630.jpg  (1200 x 630, LISTA: viene en
               este repo. Subirla a la raíz de la web)
 Texto alt:    Andrés Velarde, asesor, inversionista y creador de Depas con Andres
-Título:       Asesoría inmobiliaria con Andrés Velarde | Depas con Andres
+Título:       Asesoría inmobiliaria | Depas con Andres
 Descripción:  Asesoría 1 a 1 por Meet. Solo te recomiendo lo que yo compraría. Pagas al final.
 Twitter/X:    tarjeta "summary_large_image" (misma imagen y textos)
 
