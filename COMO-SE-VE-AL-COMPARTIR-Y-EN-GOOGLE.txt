@@ -1,6 +1,6 @@
 PÁGINA: ASESORÍAS (depasconandres.com/asesorias/)
 CÓMO SE VE AL COMPARTIR Y EN GOOGLE – instrucciones para WordPress
-Actualizado: 6/12/2026
+Actualizado: 10/12/2026 (textos para Google aprobados el 10 dic y plugin SEOPress)
 
 =====================================================================
 1. FAVICON
@@ -16,15 +16,16 @@ trae su propio menú y footer.
 URL de la página: /asesorias/ (no cambiarla).
 
 =====================================================================
-3. GOOGLE (Yoast / Rank Math → editar la página Asesorías)
+3. GOOGLE (SEOPress → editar la página Asesorías)
 =====================================================================
 Título SEO:
-Asesoría inmobiliaria en Lima | Depas con Andres
+Depas con Andres | Asesoría inmobiliaria online en Lima
 
 Meta descripción:
-Alguien de tu lado antes de comprar tu depa. Asesoría 1 a 1 por Google Meet, con números claros y sin venderte ningún proyecto. Pagas al final.
+Asesoría inmobiliaria online de 30 o 60 minutos para comprar o invertir en un departamento en Lima o todo el Perú. Sin venderte proyectos. Pagas al final.
 
 URL canónica: https://depasconandres.com/asesorias/
+Idioma: es_PE (Ajustes → Generales → Idioma del sitio: Español de Perú).
 
 =====================================================================
 4. AL COMPARTIR – WhatsApp / Facebook / LinkedIn (pestaña "Social")
@@ -33,7 +34,7 @@ Imagen:       og-asesorias-1200x630.jpg  (1200 x 630, LISTA: viene en
               este repo. Subirla a la raíz de la web)
 Texto alt:    Andrés Velarde, asesor, inversionista y creador de Depas con Andres
 Título:       Asesoría inmobiliaria | Depas con Andres
-Descripción:  Asesoría 1 a 1 por Meet. Solo te recomiendo lo que yo compraría. Pagas al final.
+Descripción:  Asesoría online de 30 o 60 minutos para todo el Perú. Pagas al final.
 Twitter/X:    tarjeta "summary_large_image" (misma imagen y textos)
 
 =====================================================================
@@ -47,7 +48,7 @@ El index.html YA TRAE todo esto en el <head>.
 - El bloque <script type="application/ld+json"> (JSON-LD) SE QUEDA:
   dice quién es Andrés, el registro MVCS 06195-PN-MVCS, la asesoría
   (30 min S/120 y 60 min S/190) y las 6 preguntas frecuentes.
-  En el plugin, desactivar su "schema" para esta página.
+  En SEOPress, desactivar su schema (Knowledge Graph y WebSite).
 
 =====================================================================
 6. ARCHIVOS Y ENLACES (todo listo en el código)
