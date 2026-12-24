@@ -1843,6 +1843,44 @@ html{overflow-x:hidden}
 @media (max-width:1023px){.video-frame .video-open .video-caption{gap:6px!important;left:8px!important;bottom:8px!important;padding:3px 10px 3px 3px!important;}
 .video-frame .video-open .video-caption::before{width:24px;height:24px;background-size:12px;}}
 @media (hover:hover){.video-frame .video-open:hover .video-caption{background:rgba(15,23,42,.92)!important;}}</style>
+<script>
+/* Ronda 106 (20 dic 2026): guarda de dónde llegó la persona (la primera página que vio en esta visita)
+   para pasárselo a Calendly, al formulario y a Clarity. Mismo bloque en todas las páginas. Solo interno, no cambia nada de lo que se ve. */
+(function(){try{
+  var K='dca_origen',S=window.sessionStorage;
+  var nom=function(x){x=(x||'').toLowerCase();
+    if(/instagram|^ig$/.test(x))return 'Instagram';if(/tiktok/.test(x))return 'TikTok';
+    if(/facebook|^fb$/.test(x))return 'Facebook';if(/youtube|youtu\.be/.test(x))return 'YouTube';
+    if(/whatsapp|wa\.me/.test(x))return 'WhatsApp';if(/linkedin|lnkd/.test(x))return 'LinkedIn';
+    if(/beacons/.test(x))return 'Beacons';if(/google/.test(x))return 'Google';
+    if(/bing|yahoo|duckduckgo|ecosia/.test(x))return 'Otro buscador';
+    if(/chatgpt|openai|perplexity|gemini|claude|copilot/.test(x))return 'IA ('+x+')';
+    if(x==='directo')return 'Directo';if(x==='web')return 'Tu web';return x;};
+  var raw=S.getItem(K),o=null;
+  if(raw){try{o=JSON.parse(raw);}catch(e){o=null;}
+    if(!o||typeof o!=='object'){o={s:String(raw).toLowerCase().replace(/\s+/g,'-').slice(0,40),m:'',p:'',n:String(raw).slice(0,40)};S.setItem(K,JSON.stringify(o));}}
+  if(!o){
+    var q=new URLSearchParams(location.search),src=q.get('utm_source')||q.get('origen'),med=q.get('utm_medium');
+    if(!src){
+      var r=(document.referrer||'').toLowerCase(),h='';
+      try{h=new URL(document.referrer).hostname.toLowerCase();}catch(e){}
+      var lista=['chatgpt','perplexity','gemini','copilot','claude','instagram','facebook','tiktok','youtube','linkedin','whatsapp','beacons','bing','google'];
+      if(q.get('gclid')){src='google';med='anuncio';}
+      else if(q.get('fbclid')){src=/instagram/.test(r)?'instagram':'facebook';med='referral';}
+      else if(!h){src='directo';med='none';}
+      else if(/(^|\.)depasconandres\.com$/.test(h)){src='web';med='none';}
+      else{for(var i=0;i<lista.length;i++){if(r.indexOf(lista[i])>-1){src=lista[i];break;}}
+        if(!src)src=h.replace(/^(www|m|l|lm)\./,'');
+        med=(src==='google'||src==='bing')?'organic':'referral';}
+    }
+    src=String(src).toLowerCase().slice(0,40);
+    o={s:src,m:med||'',p:(location.pathname.replace(/\//g,'')||'inicio'),n:(med==='anuncio'?'Google Ads':nom(src))};
+    S.setItem(K,JSON.stringify(o));
+  }
+  window.dcaOrigen=o;
+  if(window.clarity){clarity('set','origen',o.s);if(o.p)clarity('set','entro_por',o.p);}
+}catch(e){}})();
+</script>
 </head>
 <body>
 <header class="dca-header">
@@ -2442,7 +2480,7 @@ document.addEventListener('click',function(e){
     wrap.classList.remove('cal-failed');fail.hidden=true;
     var dom=location.hostname||'depasconandres.com';
     var f=document.createElement('iframe');
-    f.src=base+'?embed_domain='+encodeURIComponent(dom)+'&embed_type=Inline&'+PAR+(function(){var q=new URLSearchParams(location.search),o='',k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];k.forEach(function(n){if(q.get(n))o+='&'+n+'='+encodeURIComponent(q.get(n));});return o||'&utm_source=depasconandres&utm_medium=web&utm_campaign=asesorias';})();
+    f.src=base+'?embed_domain='+encodeURIComponent(dom)+'&embed_type=Inline&'+PAR+(function(){var q=new URLSearchParams(location.search),o='',k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];k.forEach(function(n){if(q.get(n))o+='&'+n+'='+encodeURIComponent(q.get(n));});if(o)return o;var g=window.dcaOrigen;return g?'&utm_source='+encodeURIComponent(g.s)+'&utm_medium='+encodeURIComponent(g.m||'web')+'&utm_campaign=asesorias&utm_content='+encodeURIComponent('entro-'+g.p):'&utm_source=depasconandres&utm_medium=web&utm_campaign=asesorias';})();
     f.title='Calendario para agendar tu asesoría';
     f.setAttribute('frameborder','0');
     f.style.cssText='width:100%;height:100%;border:0;display:block;';
